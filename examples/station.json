@@ -1,0 +1,22 @@
+{
+  "title": "막차가 오지 않는 역",
+  "premise": "폭우가 쏟아지는 작은 기차역. 세 사람이 지연된 마지막 열차를 기다린다. 누구도 다른 사람의 속내를 전부 알지 못한다.",
+  "seed": 2781,
+  "eventChance": 0.75,
+  "locations": [
+    {"id":"hall","name":"대합실","description":"낡은 시계와 안쪽 승강장으로 이어지는 문이 있다.","exits":["platform"],"clues":["벽시계의 초침이 멈춰 있다."]},
+    {"id":"platform","name":"승강장","description":"빗물이 지붕을 두드린다. 어둠 속으로 철길이 뻗어 있다.","exits":["hall"],"clues":["벤치 아래에서 이름이 지워진 분실물 보관표를 발견했다."]}
+  ],
+  "characters": [
+    {"id":"min","name":"민","provider":"claude","persona":"낯선 사람에게 말을 잘 걸지 않는다. 오래전에 놓친 약속을 오늘만은 지키고 싶다.","start":"hall","knowledge":["누군가 역에 먼저 와 있을 것이라고 들었다."]},
+    {"id":"yun","name":"윤","provider":"codex","persona":"역의 임시 직원. 원칙을 중시하지만 곤경에 처한 사람을 지나치지 못한다.","start":"hall","knowledge":["운행 정보에 이상이 생겼지만 원인을 알지 못한다."]},
+    {"id":"seo","name":"서","provider":"antigravity","persona":"돌아갈 곳이 마땅하지 않아 기차역을 찾아왔다. 다른 사람들의 말을 세심하게 듣는다.","start":"platform","knowledge":["주머니에 오래된 승차권이 한 장 있다."]}
+  ],
+  "events": [
+    {"id":"delay","text":"역내 방송이 울렸다. 막차의 출발 시각을 안내할 수 없다고 한다."},
+    {"id":"light","location":"hall","text":"대합실의 전등이 잠깐 꺼졌다가 다시 켜졌다."},
+    {"id":"bell","location":"platform","text":"승강장 끝에서 낡은 전화벨 소리가 들렸다."}
+  ],
+  "orchestrator":{"provider":"codex"},
+  "narrator":{"provider":"claude"}
+}
