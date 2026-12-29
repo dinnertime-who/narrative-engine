@@ -1,0 +1,14 @@
+{
+  "name": "narrative-engine",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A local multi-agent emergent narrative experiment",
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "demo": "node src/cli.ts --story examples/station.json --steps 4 --narrate",
+    "live": "node src/cli.ts --story examples/station.json --steps 3 --live --narrate",
+    "start": "node src/cli.ts",
+    "test": "node --test test/*.test.ts"
+  }
+}
